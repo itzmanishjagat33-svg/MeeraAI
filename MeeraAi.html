@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEERA AI</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #080f20;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 35px 20px;
+}
+h1 {
+  color: #38dcff;
+  font-size: 38px;
+  letter-spacing: 3px;
+  margin-top: 55px;
+}
+.subtitle { color: #a8bdd5; }
+.orb {
+  width: 175px;
+  height: 175px;
+  border: 3px solid #38dcff;
+  border-radius: 50%;
+  margin: 65px auto 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 65px;
+  box-shadow: 0 0 35px #087eae;
+}
+#message {
+  font-size: 19px;
+  color: #d7eaff;
+  margin: 30px 0;
+}
+button {
+  background: #38dcff;
+  color: #07111c;
+  border: 0;
+  padding: 17px 38px;
+  border-radius: 35px;
+  font-size: 18px;
+}
+#status {
+  color: #8da9c4;
+  margin-top: 25px;
+}
+</style>
+</head>
+<body>
+
+<h1>MEERA AI</h1>
+<p class="subtitle">YOUR PERSONAL AI ASSISTANT</p>
+
+<div class="orb">🎙️</div>
+
+<p id="message">नमस्ते Manish! मैं मीरा हूँ। ❤️</p>
+
+<button onclick="speak()">🔊 मीरा से मिलिए</button>
+
+<p id="status">मीरा तैयार है।</p>
+
+<script>
+function speak() {
+  const status = document.getElementById("status");
+
+  if (!("speechSynthesis" in window)) {
+    status.innerText = "Voice support उपलब्ध नहीं है।";
+    return;
+  }
+
+  speechSynthesis.cancel();
+
+  const voice = new SpeechSynthesisUtterance(
+    "नमस्ते Manish! मैं मीरा हूँ। आपकी अपनी पर्सनल AI असिस्टेंट।"
+  );
+
+  voice.lang = "hi-IN";
+  voice.rate = 0.9;
+  voice.pitch = 1;
+
+  voice.onstart = () => status.innerText = "मीरा बोल रही है...";
+  voice.onend = () => status.innerText = "मीरा तैयार है।";
+  voice.onerror = () => status.innerText = "आवाज़ में समस्या आई।";
+
+  speechSynthesis.speak(voice);
+}
+</script>
+
+</body>
+</html>
